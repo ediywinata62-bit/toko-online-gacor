@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Online Gacor - Kontak</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background: linear-gradient(to bottom, #7AB4B4ED, #651FFF, #CE0F0F);
+            background-attachment: fixed;
+            color: #FFFFFF;
+        }
+
+        .gacor-ticker {
+            background: #FFD700; color: #000000; padding: 8px 0; font-weight: bold;
+            font-size: 0.95rem; letter-spacing: 1px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        header {
+            background-color: rgba(0, 0, 0, 0.4); text-align: center; padding: 40px 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        .header-logo-box { margin-bottom: 15px; display: inline-block; }
+        .logo-header-img {
+            width: 90px; height: 90px; border-radius: 15px; object-fit: cover;
+            border: 3px solid #FFD700; box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+        header h1 { margin: 0; font-size: 2.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        header p { margin: 5px 0 0 0; opacity: 0.9; }
+
+        .menu {
+            background-color: rgba(0, 0, 0, 0.7); padding: 15px 40px; position: sticky; top: 0;
+            z-index: 1000; backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            box-sizing: border-box; display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 10px;
+        }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 5px; }
+        .menu a.nav-link {
+            color: white; text-decoration: none; padding: 10px 18px; font-weight: bold;
+            transition: 0.3s; display: inline-block;
+        }
+        .menu a.nav-link.active { background-color: #FFFFFF; color: #121212; border-radius: 4px; }
+        .menu a.nav-link:hover { background-color: rgba(255, 255, 255, 0.2); border-radius: 4px; }
+
+        .badge-keranjang {
+            background: #CE0F0F; color: white; font-size: 0.7rem; font-weight: bold;
+            padding: 1px 6px; border-radius: 10px; margin-left: 6px; display: inline-block;
+        }
+
+        .nav-right-auth { display: flex; align-items: center; flex-shrink: 0; }
+        .btn-login {
+            background-color: #FFD700; color: #121212; padding: 8px 20px; border-radius: 20px;
+            font-weight: bold; text-decoration: none; cursor: pointer; transition: 0.3s; border: none; font-size: 0.95rem;
+        }
+        .btn-login:hover { background-color: white; box-shadow: 0 0 15px rgba(255, 255, 255, 0.5); }
+        .user-profile-box { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+        .avatar-img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #651FFF; }
+        .username-text {
+            font-weight: bold; font-size: 0.95rem; max-width: 100px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .btn-logout {
+            background: #CE0F0F; color: white; border: none; padding: 4px 10px;
+            font-size: 0.8rem; border-radius: 4px; cursor: pointer; margin-left: 5px; font-weight: bold;
+        }
+
+        /* MODAL LOGIN/DAFTAR */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); z-index: 2000;
+            display: none; justify-content: center; align-items: center;
+        }
+        .modal-box {
+            background: #1e1e1e; padding: 30px; border-radius: 12px; width: 100%; max-width: 360px;
+            border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: left;
+        }
+        .tab-switch { display: flex; margin-bottom: 20px; border-radius: 8px; overflow: hidden; border: 1px solid #444; }
+        .tab-btn { flex: 1; background: #2a2a2a; color: white; border: none; padding: 10px; cursor: pointer; font-weight: bold; }
+        .tab-btn.tab-active { background: #651FFF; }
+        .modal-box h3 { margin-top: 0; color: #FFD700; text-align: center; font-size: 1.5rem; }
+        .modal-group { margin-bottom: 15px; }
+        .modal-group label { display: block; margin-bottom: 6px; font-size: 0.9rem; }
+        .modal-group input {
+            width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #444;
+            background: #2a2a2a; color: white; box-sizing: border-box;
+        }
+        .modal-buttons { margin-top: 20px; display: flex; gap: 10px; }
+        .btn-modal-submit { flex: 1; background: #651FFF; color: white; border: none; padding: 10px; font-weight: bold; border-radius: 6px; cursor: pointer; }
+        .btn-modal-close { background: #444; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; }
+
+        /* CONTAINER LAYOUT UTAMA */
+        .container {
+            max-width: 1000px; margin: 0 auto; padding: 40px 20px;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 30px;
+        }
+        @media (max-width: 800px) { .container { grid-template-columns: 1fr; } }
+
+        .info-box {
+            background: rgba(0, 0, 0, 0.45); border-radius: 16px; padding: 35px 25px;
+            border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px); display: flex; flex-direction: column; justify-content: center;
+        }
+        .info-box h2 {
+            margin-top: 0; font-size: 1.8rem; color: #FFD700;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3); padding-bottom: 10px; margin-bottom: 20px;
+        }
+
+        /* PROFIL ADMIN TOKO */
+        .admin-profile {
+            display: flex; align-items: center; gap: 18px; margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 215, 0, 0.25);
+            border-radius: 12px; padding: 18px;
+        }
+        .admin-photo {
+            width: 80px; height: 80px; border-radius: 50%; object-fit: cover;
+            border: 3px solid #FFD700; box-shadow: 0 4px 12px rgba(255, 215, 0, 0.35); flex-shrink: 0;
+        }
+        .admin-name { font-size: 1.2rem; font-weight: bold; color: #FFD700; margin: 0 0 4px 0; }
+        .admin-role { font-size: 0.9rem; opacity: 0.85; margin: 0; }
+
+        .kontak-item {
+            display: flex; align-items: center; gap: 20px; margin: 25px 0; padding: 15px;
+            background: rgba(255, 255, 255, 0.05); border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05); transition: 0.3s;
+        }
+        .kontak-item:hover {
+            background: rgba(255, 255, 255, 0.1); transform: translateX(5px); border-color: rgba(255, 215, 0, 0.3);
+        }
+        .kontak-item svg { fill: #FFD700; width: 32px; height: 32px; flex-shrink: 0; }
+        .kontak-text { font-size: 1.1rem; line-height: 1.4; }
+        .kontak-text strong {
+            display: block; color: #FFD700; font-size: 0.9rem;
+            text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px;
+        }
+
+        .map-box {
+            background: rgba(0, 0, 0, 0.45); border-radius: 16px; padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px); display: flex; flex-direction: column;
+        }
+        .map-box h3 {
+            margin-top: 0; font-size: 1.3rem; color: #FFFFFF; margin-bottom: 15px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .map-iframe-container {
+            position: relative; width: 100%; height: 100%; min-height: 350px;
+            border-radius: 10px; overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        .map-iframe-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+        footer { background: rgba(0, 0, 0, 0.8); text-align: center; padding: 20px; margin-top: 60px; }
+    </style>
+</head>
+<body>
+
+    <div class="gacor-ticker">
+        <marquee scrollamount="6">🔥 FLASH SALE MINGGU INI: DISKON SAMPAI 50% UNTUK AKSESORIS • GRATIS ONGKIR SE-KABUPATEN BALANGAN TANPA MINIMUM PEMBELIAN GAN! • LAYANAN CS AKTIF 24 JAM JAMPRII KAPAN SAJA 🔥</marquee>
+    </div>
+
+    <header>
+        <div class="header-logo-box">
+            <img src="logo_gacor.jpeg" class="logo-header-img" alt="Logo Gacor">
+        </div>
+        <h1>Hubungi Kami</h1>
+        <p>Layanan CS Gacor Siap Melayani Anda 24/7</p>
+    </header>
+
+    <div class="menu">
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Beranda Gacor</a>
+            <a href="produk.html" class="nav-link">Produk Gacor</a>
+            <a href="promo.html" class="nav-link">Promo Gacor</a>
+            <a href="kontak.html" class="nav-link active">Kontak Gacor</a>
+            <a href="Keranjang.html" class="nav-link">Keranjang Gacor<span class="badge-keranjang" id="badgeKeranjang">0</span></a>
+            <a href="pesanan.html" class="nav-link">Pesanan Saya</a>
+        </div>
+
+        <div class="nav-right-auth">
+            <div id="authSection">
+                <button class="btn-login" onclick="bukaModalLogin()">Masuk</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="info-box">
+            <h2>Hubungi Manajemen Toko</h2>
+
+            <div class="admin-profile">
+                <img src="admin_gacor.jpeg" class="admin-photo" alt="Foto Admin Toko">
+                <div>
+                    <p class="admin-name">Admin Toko Online Gacor</p>
+                    <p class="admin-role">Customer Service & Manajemen Toko</p>
+                </div>
+            </div>
+
+            <p style="opacity: 0.85; margin-bottom: 10px;">Ada kendala atau pertanyaan seputar pengiriman barang gann? Silakan japri CS kami lewat media di bawah ini:</p>
+
+            <div class="kontak-item">
+                <svg viewBox="0 0 24 24">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397 0 11.93 0c3.165.001 6.14 1.233 8.377 3.473 2.235 2.24 3.461 5.218 3.46 8.382-.004 6.582-5.34 11.932-11.874 11.932-2.005-.001-3.973-.51-5.716-1.478L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.625 1.451 5.437 0 9.862-4.426 9.865-9.864.001-2.632-1.02-5.105-2.877-6.964-1.858-1.859-4.336-2.88-6.97-2.881-5.439 0-9.865 4.425-9.869 9.863-.001 1.53.418 3.029 1.214 4.36l-.995 3.637 3.733-.979z"/>
+                </svg>
+                <div class="kontak-text">
+                    <strong>WhatsApp Support</strong>
+                    0838-2376-1720
+                </div>
+            </div>
+
+            <div class="kontak-item">
+                <svg viewBox="0 0 24 24">
+                    <path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z"/>
+                </svg>
+                <div class="kontak-text">
+                    <strong>Email Saya</strong>
+                    CEOTokoOnlineGacor@gmail.com
+                </div>
+            </div>
+
+            <div class="kontak-item">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 0c-4.198 0-8 3.403-8 7.602 0 4.198 3.469 9.21 8 16.398 4.531-7.188 8-12.2 8-16.398 0-4.199-3.801-7.602-8-7.602zm0 11c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3z"/>
+                </svg>
+                <div class="kontak-text">
+                    <strong>Lokasi Kantor Utama</strong>
+                    Halong,Desa Kapul Rt 3 , Kab. Balangan, Kalimantan Selatan
+                </div>
+            </div>
+        </div>
+
+        <div class="map-box">
+            <h3>📍 Lokasi Peta via Google Maps</h3>
+            <div class="map-iframe-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15943.435759737113!2d115.41549429777931!3d-2.31682859062638!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dfb003a890731ad%3A0x8670bf75471b4a8e!2sParingin%2C%20Kec.%20Paringin%2C%20Kabupaten%20Balangan%2C%20Kalimantan%20Selatan!5e0!3m2!1sid!2sid!4v1710000000000!5m2!1sid!2sid" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-box">
+            <div class="tab-switch">
+                <button type="button" id="tabLogin" class="tab-btn tab-active" onclick="tampilkanTabLogin()">Masuk</button>
+                <button type="button" id="tabDaftar" class="tab-btn" onclick="tampilkanTabDaftar()">Daftar</button>
+            </div>
+
+            <div id="formLoginBox">
+                <h3>🔑 Masuk Akun</h3>
+                <div class="modal-group">
+                    <label>Username</label>
+                    <input type="text" id="loginUser" placeholder="Masukkan username kamu...">
+                </div>
+                <div class="modal-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPass" placeholder="Masukkan password...">
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn-modal-close" onclick="tutupModalLogin()">Batal</button>
+                    <button type="button" class="btn-modal-submit" onclick="prosesLoginForm()">Masuk Sekarang</button>
+                </div>
+            </div>
+
+            <div id="formDaftarBox" style="display:none;">
+                <h3>📝 Daftar Akun Baru</h3>
+                <div class="modal-group">
+                    <label>Username</label>
+                    <input type="text" id="daftarUser" placeholder="Bikin username...">
+                </div>
+                <div class="modal-group">
+                    <label>Password</label>
+                    <input type="password" id="daftarPass" placeholder="Bikin password...">
+                </div>
+                <div class="modal-group">
+                    <label>Link Foto Profil (Opsional)</label>
+                    <input type="text" id="daftarAvatar" placeholder="URL foto bebas...">
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn-modal-close" onclick="tutupModalLogin()">Batal</button>
+                    <button type="button" class="btn-modal-submit" onclick="prosesDaftarForm()">Daftar Sekarang</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright &copy; 2026 Toko Online Gacor.</footer>
+
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script src="music.js"></script>
+    <script>
+        window.onload = function() {
+            cekSessionLogin();
+            updateBadgeKeranjang();
+        };
+    </script>
+</body>
+</html>

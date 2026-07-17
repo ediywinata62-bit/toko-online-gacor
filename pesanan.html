@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Online Gacor - Pesanan Saya</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background: linear-gradient(to bottom, #7AB4B4ED, #651FFF, #CE0F0F);
+            background-attachment: fixed;
+            color: #FFFFFF;
+            min-height: 100vh;
+        }
+
+        .gacor-ticker {
+            background: #FFD700; color: #000000; padding: 8px 0; font-weight: bold;
+            font-size: 0.95rem; letter-spacing: 1px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        header {
+            background-color: rgba(0, 0, 0, 0.4); text-align: center; padding: 40px 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        .header-logo-box { margin-bottom: 15px; display: inline-block; }
+        .logo-header-img {
+            width: 90px; height: 90px; border-radius: 15px; object-fit: cover;
+            border: 3px solid #FFD700; box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+        header h1 { margin: 0; font-size: 2.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        header p { margin: 5px 0 0 0; opacity: 0.9; }
+
+        .menu {
+            background-color: rgba(0, 0, 0, 0.7); padding: 15px 40px; position: sticky; top: 0;
+            z-index: 1000; backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            box-sizing: border-box; display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 10px;
+        }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 5px; }
+        .menu a.nav-link {
+            color: white; text-decoration: none; padding: 10px 18px; font-weight: bold;
+            transition: 0.3s; display: inline-block;
+        }
+        .menu a.nav-link.active { background-color: #FFFFFF; color: #121212; border-radius: 4px; }
+        .menu a.nav-link:hover { background-color: rgba(255, 255, 255, 0.2); border-radius: 4px; }
+
+        .badge-keranjang {
+            background: #CE0F0F; color: white; font-size: 0.7rem; font-weight: bold;
+            padding: 1px 6px; border-radius: 10px; margin-left: 6px; display: inline-block;
+        }
+
+        .nav-right-auth { display: flex; align-items: center; flex-shrink: 0; }
+        .btn-login {
+            background-color: #FFD700; color: #121212; padding: 8px 20px; border-radius: 20px;
+            font-weight: bold; text-decoration: none; cursor: pointer; transition: 0.3s; border: none; font-size: 0.95rem;
+        }
+        .btn-login:hover { background-color: white; box-shadow: 0 0 15px rgba(255, 255, 255, 0.5); }
+        .user-profile-box { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+        .avatar-img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #651FFF; }
+        .username-text {
+            font-weight: bold; font-size: 0.95rem; max-width: 100px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .btn-logout {
+            background: #CE0F0F; color: white; border: none; padding: 4px 10px;
+            font-size: 0.8rem; border-radius: 4px; cursor: pointer; margin-left: 5px; font-weight: bold;
+        }
+
+        /* MODAL LOGIN/DAFTAR */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); z-index: 2000;
+            display: none; justify-content: center; align-items: center;
+        }
+        .modal-box {
+            background: #1e1e1e; padding: 30px; border-radius: 12px; width: 100%; max-width: 360px;
+            border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: left;
+        }
+        .tab-switch { display: flex; margin-bottom: 20px; border-radius: 8px; overflow: hidden; border: 1px solid #444; }
+        .tab-btn { flex: 1; background: #2a2a2a; color: white; border: none; padding: 10px; cursor: pointer; font-weight: bold; }
+        .tab-btn.tab-active { background: #651FFF; }
+        .modal-box h3 { margin-top: 0; color: #FFD700; text-align: center; font-size: 1.5rem; }
+        .modal-group { margin-bottom: 15px; }
+        .modal-group label { display: block; margin-bottom: 6px; font-size: 0.9rem; }
+        .modal-group input {
+            width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #444;
+            background: #2a2a2a; color: white; box-sizing: border-box;
+        }
+        .modal-buttons { margin-top: 20px; display: flex; gap: 10px; }
+        .btn-modal-submit { flex: 1; background: #651FFF; color: white; border: none; padding: 10px; font-weight: bold; border-radius: 6px; cursor: pointer; }
+        .btn-modal-close { background: #444; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; }
+
+        /* RIWAYAT PESANAN */
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px 60px 20px; }
+
+        #riwayat-kosong {
+            text-align: center; padding: 50px 20px; opacity: 0.85; font-size: 1.15rem;
+            background: rgba(0,0,0,0.35); border-radius: 16px; border: 1px solid rgba(255,255,255,0.15);
+            display: none;
+        }
+
+        .order-card {
+            background: rgba(0, 0, 0, 0.45); border-radius: 14px; padding: 25px;
+            border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            margin-bottom: 20px;
+        }
+        .order-header {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+            border-bottom: 1px dashed rgba(255,255,255,0.25); padding-bottom: 12px; margin-bottom: 12px;
+        }
+        .order-tanggal { opacity: 0.8; font-size: 0.9rem; }
+        .order-status {
+            background: #2E7D32; color: white; font-size: 0.8rem; font-weight: bold;
+            padding: 4px 12px; border-radius: 12px;
+        }
+        .order-item-row {
+            display: flex; justify-content: space-between; font-size: 0.95rem; margin: 8px 0; opacity: 0.95;
+        }
+        .order-total {
+            display: flex; justify-content: space-between; align-items: center;
+            border-top: 1px dashed rgba(255,255,255,0.25); margin-top: 12px; padding-top: 12px;
+        }
+        .order-total span:last-child { color: #FFD700; font-weight: bold; font-size: 1.2rem; }
+
+        .link-lanjut {
+            color: white; text-decoration: none; border: 1px solid rgba(255,255,255,0.4);
+            padding: 12px 25px; border-radius: 8px; font-weight: bold; transition: 0.3s; display: inline-block; margin-top: 10px;
+        }
+        .link-lanjut:hover { background: rgba(255,255,255,0.15); }
+
+        footer { background: rgba(0, 0, 0, 0.8); text-align: center; padding: 20px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <div class="gacor-ticker">
+        <marquee scrollamount="6">🔥 FLASH SALE MINGGU INI: DISKON SAMPAI 50% UNTUK AKSESORIS • GRATIS ONGKIR SE-KABUPATEN BALANGAN TANPA MINIMUM PEMBELIAN GAN! • LAYANAN CS AKTIF 24 JAM JAMPRII KAPAN SAJA 🔥</marquee>
+    </div>
+
+    <header>
+        <div class="header-logo-box">
+            <img src="logo_gacor.jpeg" class="logo-header-img" alt="Logo Gacor">
+        </div>
+        <h1>📦 Pesanan Saya</h1>
+        <p>Riwayat Semua Transaksi Belanjamu di Toko Online Gacor</p>
+    </header>
+
+    <div class="menu">
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Beranda Gacor</a>
+            <a href="produk.html" class="nav-link">Produk Gacor</a>
+            <a href="promo.html" class="nav-link">Promo Gacor</a>
+            <a href="kontak.html" class="nav-link">Kontak Gacor</a>
+            <a href="Keranjang.html" class="nav-link">Keranjang Gacor<span class="badge-keranjang" id="badgeKeranjang">0</span></a>
+            <a href="pesanan.html" class="nav-link active">Pesanan Saya</a>
+        </div>
+
+        <div class="nav-right-auth">
+            <div id="authSection">
+                <button class="btn-login" onclick="bukaModalLogin()">Masuk</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="riwayat-list"></div>
+        <div id="riwayat-kosong">
+            Belum ada pesanan gann. Yuk checkout produk favoritmu dulu! 🛍️<br><br>
+            <a href="produk.html" class="link-lanjut">Belanja Sekarang</a>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-box">
+            <div class="tab-switch">
+                <button type="button" id="tabLogin" class="tab-btn tab-active" onclick="tampilkanTabLogin()">Masuk</button>
+                <button type="button" id="tabDaftar" class="tab-btn" onclick="tampilkanTabDaftar()">Daftar</button>
+            </div>
+
+            <div id="formLoginBox">
+                <h3>🔑 Masuk Akun</h3>
+                <div class="modal-group">
+                    <label>Username</label>
+                    <input type="text" id="loginUser" placeholder="Masukkan username kamu...">
+                </div>
+                <div class="modal-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPass" placeholder="Masukkan password...">
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn-modal-close" onclick="tutupModalLogin()">Batal</button>
+                    <button type="button" class="btn-modal-submit" onclick="prosesLoginForm()">Masuk Sekarang</button>
+                </div>
+            </div>
+
+            <div id="formDaftarBox" style="display:none;">
+                <h3>📝 Daftar Akun Baru</h3>
+                <div class="modal-group">
+                    <label>Username</label>
+                    <input type="text" id="daftarUser" placeholder="Bikin username...">
+                </div>
+                <div class="modal-group">
+                    <label>Password</label>
+                    <input type="password" id="daftarPass" placeholder="Bikin password...">
+                </div>
+                <div class="modal-group">
+                    <label>Link Foto Profil (Opsional)</label>
+                    <input type="text" id="daftarAvatar" placeholder="URL foto bebas...">
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn-modal-close" onclick="tutupModalLogin()">Batal</button>
+                    <button type="button" class="btn-modal-submit" onclick="prosesDaftarForm()">Daftar Sekarang</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright &copy; 2026 Toko Online Gacor.</footer>
+
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script src="music.js"></script>
+    <script>
+        window.onload = function() {
+            cekSessionLogin();
+            updateBadgeKeranjang();
+            tampilkanRiwayat();
+        };
+
+        function tampilkanRiwayat() {
+            let riwayat = getRiwayat();
+            let list = document.getElementById('riwayat-list');
+            list.innerHTML = "";
+
+            if (riwayat.length === 0) {
+                document.getElementById('riwayat-kosong').style.display = 'block';
+                return;
+            }
+            document.getElementById('riwayat-kosong').style.display = 'none';
+
+            riwayat.forEach(order => {
+                let itemsHtml = "";
+                order.items.forEach(item => {
+                    itemsHtml += `
+                        <div class="order-item-row">
+                            <span>${item.nama} x${item.qty}</span>
+                            <span>Rp ${(item.harga * item.qty).toLocaleString('id-ID')}</span>
+                        </div>
+                    `;
+                });
+
+                list.innerHTML += `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span class="order-tanggal">🗓️ ${order.tanggal}</span>
+                            <span class="order-status">Diproses</span>
+                        </div>
+                        ${itemsHtml}
+                        <div class="order-total">
+                            <span>Total Bayar</span>
+                            <span>Rp ${order.total.toLocaleString('id-ID')}</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>

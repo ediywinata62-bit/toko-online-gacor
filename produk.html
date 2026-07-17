@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Online Gacor - Produk</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background: linear-gradient(to bottom, #7AB4B4ED, #651FFF, #CE0F0F);
+            background-attachment: fixed;
+            color: #FFFFFF;
+            scroll-behavior: smooth;
+        }
+
+        .gacor-ticker {
+            background: #FFD700;
+            color: #000000;
+            padding: 8px 0;
+            font-weight: bold;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        header {
+            background-color: rgba(0, 0, 0, 0.4);
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        .header-logo-box { margin-bottom: 15px; display: inline-block; }
+        .logo-header-img {
+            width: 90px; height: 90px; border-radius: 15px; object-fit: cover;
+            border: 3px solid #FFD700; box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+        header h1 { margin: 0; font-size: 2.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        header p { margin: 5px 0 0 0; opacity: 0.9; }
+
+        .menu {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 15px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 5px; }
+        .menu a.nav-link {
+            color: white; text-decoration: none; padding: 10px 18px; font-weight: bold;
+            transition: 0.3s; display: inline-block;
+        }
+        .menu a.nav-link.active { background-color: #FFFFFF; color: #121212; border-radius: 4px; }
+        .menu a.nav-link:hover { background-color: rgba(255, 255, 255, 0.2); border-radius: 4px; }
+
+        .badge-keranjang {
+            background: #CE0F0F; color: white; font-size: 0.7rem; font-weight: bold;
+            padding: 1px 6px; border-radius: 10px; margin-left: 6px; display: inline-block;
+        }
+
+        .nav-right-auth { display: flex; align-items: center; flex-shrink: 0; }
+        .btn-login {
+            background-color: #FFD700; color: #121212; padding: 8px 20px; border-radius: 20px;
+            font-weight: bold; text-decoration: none; cursor: pointer; transition: 0.3s; border: none; font-size: 0.95rem;
+        }
+        .btn-login:hover { background-color: white; box-shadow: 0 0 15px rgba(255, 255, 255, 0.5); }
+        .user-profile-box { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+        .avatar-img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #651FFF; }
+        .username-text {
+            font-weight: bold; font-size: 0.95rem; max-width: 100px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .btn-logout {
+            background: #CE0F0F; color: white; border: none; padding: 4px 10px;
+            font-size: 0.8rem; border-radius: 4px; cursor: pointer; margin-left: 5px; font-weight: bold;
+        }
+
+        /* MODAL LOGIN/DAFTAR */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); z-index: 2000;
+            display: none; justify-content: center; align-items: center;
+        }
+        .modal-box {
+            background: #1e1e1e; padding: 30px; border-radius: 12px; width: 100%; max-width: 360px;
+            border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: left;
+        }
+        .tab-switch { display: flex; margin-bottom: 20px; border-radius: 8px; overflow: hidden; border: 1px solid #444; }
+        .tab-btn { flex: 1; background: #2a2a2a; color: white; border: none; padding: 10px; cursor: pointer; font-weight: bold; }
+        .tab-btn.tab-active { background: #651FFF; }
+        .modal-box h3 { margin-top: 0; color: #FFD700; text-align: center; font-size: 1.5rem; }
+        .modal-group { margin-bottom: 15px; }
+        .modal-group label { display: block; margin-bottom: 6px; font-size: 0.9rem; }
+        .modal-group input {
+            width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #444;
+            background: #2a2a2a; color: white; box-sizing: border-box;
+        }
+        .modal-buttons { margin-top: 20px; display: flex; gap: 10px; }
+        .btn-modal-submit { flex: 1; background: #651FFF; color: white; border: none; padding: 10px; font-weight: bold; border-radius: 6px; cursor: pointer; }
+        .btn-modal-close { background: #444; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; box-sizing: border-box; }
+
+        .search-container { text-align: center; margin-bottom: 20px; }
+        .search-box {
+            width: 100%; max-width: 600px; padding: 14px 20px; font-size: 1.1rem;
+            border: 2px solid rgba(255, 255, 255, 0.3); border-radius: 30px;
+            background: rgba(0, 0, 0, 0.5); color: white; box-sizing: border-box; transition: 0.3s;
+        }
+        .search-box:focus { outline: none; border-color: #FFD700; box-shadow: 0 0 15px rgba(255, 215, 0, 0.4); }
+
+        .kategori-filter { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 35px; }
+        .btn-kategori {
+            background: rgba(255,255,255,0.08); color: white; border: 1px solid rgba(255,255,255,0.25);
+            padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: bold; transition: 0.2s; font-size: 0.9rem;
+        }
+        .btn-kategori:hover { background: rgba(255,255,255,0.2); }
+        .btn-kategori.kategori-active { background: #FFD700; color: #121212; border-color: #FFD700; }
+
+        .kategori-section { margin-bottom: 40px; }
+        .kategori-title {
+            font-size: 1.6rem; font-weight: bold; margin-bottom: 15px;
+            border-left: 5px solid #FFD700; padding-left: 12px;
+        }
+        .slider-wrapper { display: flex; gap: 20px; overflow-x: auto; padding: 15px 5px; }
+        .slider-wrapper::-webkit-scrollbar { height: 6px; }
+        .slider-wrapper::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.3); border-radius: 10px; }
+
+        .card-produk {
+            flex: 0 0 260px; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px; padding: 15px; text-align: center; box-sizing: border-box; transition: 0.3s;
+        }
+        .card-produk:hover { transform: translateY(-5px); border-color: rgba(255, 255, 255, 0.4); }
+        .card-produk img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
+        .card-produk h4 { margin: 12px 0 6px 0; font-size: 1.15rem; }
+        .card-produk p { font-size: 0.9rem; color: #DDD; margin: 4px 0 12px 0; height: 35px; overflow: hidden; }
+        .card-produk .harga { color: #FFD700; font-weight: bold; font-size: 1.25rem; margin-bottom: 15px; }
+
+        .card-buttons { display: flex; gap: 8px; justify-content: center; }
+        .btn-pesan {
+            display: inline-block; background-color: #651FFF; color: white; padding: 8px 16px;
+            font-weight: bold; text-decoration: none; border-radius: 6px; transition: 0.2s;
+            cursor: pointer; border: 1px solid rgba(255,255,255,0.2); font-size: 0.9rem;
+        }
+        .btn-pesan:hover { background-color: white; color: #651FFF; }
+        .btn-tambah {
+            display: inline-block; background-color: transparent; color: #FFD700; padding: 8px 16px;
+            font-weight: bold; text-decoration: none; border-radius: 6px; transition: 0.2s;
+            cursor: pointer; border: 1px solid #FFD700; font-size: 0.9rem;
+        }
+        .btn-tambah:hover { background-color: #FFD700; color: #121212; }
+
+        .form-box {
+            background: rgba(0, 0, 0, 0.5); border-radius: 12px; padding: 30px; max-width: 650px;
+            margin: 50px auto 20px auto; border: 1px solid rgba(255,255,255,0.2);
+        }
+        .form-box h3 { text-align: center; margin-top: 0; font-size: 1.8rem; margin-bottom: 25px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1); color: white; font-size: 1rem; box-sizing: border-box;
+        }
+        .form-group select option { background: #333; color: white; }
+
+        .btn-submit {
+            width: 100%; padding: 14px; background: white; color: #651FFF; border: none;
+            font-weight: bold; font-size: 1.1rem; border-radius: 6px; cursor: pointer; transition: 0.3s;
+        }
+        .btn-submit:hover { background: #651FFF; color: white; }
+
+        .nota-box {
+            background: white; color: black; border-radius: 8px; padding: 25px;
+            max-width: 650px; margin: 30px auto; display: none; box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+        .nota-header { text-align: center; font-weight: bold; font-size: 1.4rem; color: #651FFF; margin-bottom: 15px; }
+        .nota-line { border-bottom: 1px dashed #333; margin: 12px 0; }
+        .nota-row { display: flex; justify-content: space-between; margin: 10px 0; font-size: 1.05rem; }
+
+        #no-result { text-align: center; font-size: 1.2rem; color: #FFD700; margin-top: 20px; display: none; }
+        footer { background: rgba(0, 0, 0, 0.8); text-align: center; padding: 20px; margin-top: 60px; }
+    </style>
+</head>
+<body>
+
+    <div class="gacor-ticker">
+        <marquee scrollamount="6">🔥 FLASH SALE MINGGU INI: DISKON SAMPAI 50% UNTUK AKSESORIS • GRATIS ONGKIR SE-KABUPATEN BALANGAN TANPA MINIMUM PEMBELIAN GAN! • LAYANAN CS AKTIF 24 JAM JAMPRII KAPAN SAJA 🔥</marquee>
+    </div>
+
+    <header>
+        <div class="header-logo-box">
+            <img src="logo_gacor.jpeg" class="logo-header-img" alt="Logo Gacor">
+        </div>
+        <h1>Katalog & Pemesanan Gacor</h1>
+        <p>Cari Berbagai Produk Favoritmu & Langsung Order di Bawah Sobat Gacor!</p>
+    </header>
+
+    <div class="menu">
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Beranda Gacor</a>
+            <a href="produk.html" class="nav-link active">Produk Gacor</a>
+            <a href="promo.html" class="nav-link">Promo Gacor</a>
+            <a href="kontak.html" class="nav-link">Kontak Gacor</a>
+            <a href="Keranjang.html" class="nav-link">Keranjang Gacor<span class="badge-keranjang" id="badgeKeranjang">0</span></a>
+            <a href="pesanan.html" class="nav-link">Pesanan Saya</a>
+        </div>
+
+        <div class="nav-right-auth">
+            <div id="authSection">
+                <button class="btn-login" onclick="bukaModalLogin()">Masuk</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="search-container">
+            <input type="text" id="cariProduk" class="search-box" placeholder="🔍 Ketik nama produk yang ingin dicari gann..." onkeyup="filterProduk()">
+        </div>
+
+        <div class="kategori-filter">
+            <button class="btn-kategori kategori-active" id="kat-semua" onclick="filterKategori('semua')">Semua</button>
+            <button class="btn-kategori" id="kat-hp" onclick="filterKategori('hp')">📱 Smartphone</button>
+            <button class="btn-kategori" id="kat-baju" onclick="filterKategori('baju')">👕 Fashion</button>
+            <button class="btn-kategori" id="kat-sepatu" onclick="filterKategori('sepatu')">👟 Sepatu</button>
+            <button class="btn-kategori" id="kat-ikan" onclick="filterKategori('ikan')">🐟 Ikan Hias</button>
+            <button class="btn-kategori" id="kat-laptop" onclick="filterKategori('laptop')">💻 Laptop</button>
+            <button class="btn-kategori" id="kat-skincare" onclick="filterKategori('skincare')">🧴 Skincare</button>
+            <button class="btn-kategori" id="kat-tas" onclick="filterKategori('tas')">👜 Tas</button>
+            <button class="btn-kategori" id="kat-bajuwanita" onclick="filterKategori('bajuwanita')">👗 Baju Wanita</button>
+            <button class="btn-kategori" id="kat-celanawanita" onclick="filterKategori('celanawanita')">👖 Celana Wanita</button>
+            <button class="btn-kategori" id="kat-hadiah" onclick="filterKategori('hadiah')">🎁 Hadiah</button>
+            <button class="btn-kategori" id="kat-jaketolahraga" onclick="filterKategori('jaketolahraga')">🧥 Jaket Olahraga</button>
+        </div>
+
+        <div id="no-result">Waduh, produk tidak ditemukan! 😢</div>
+
+        <div class="kategori-section" id="sec-hp">
+            <div class="kategori-title">📱 Koleksi Smartphone</div>
+            <div class="slider-wrapper">
+                <div class="card-produk">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShKjAYyomBF1_D9JADUGm-WNmlhOHwD8mRz7IKtGFbGQ&s=10" alt="HP">
+                    <h4>Samsung S26 Ultra</h4>
+                    <p>RAM 12GB / 16GB | Storage hingga 1TB Kamera 200MP 6,9 inci Dynamic AMOLED 2X, QHD+ (3120x1440), 120Hz Snapdragon 8 Elite Gen 5 for Galaxy (3nm)</p>
+                    <div class="harga">Rp 27.500.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Samsung S26 Ultra', 27500000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Samsung S26 Ultra|27500000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpRJ6Fcog6N7K9tiYbdZebiTcJrNcdnuebRJ2rzKp-7g&s=10" alt="HP">
+                    <h4>Iphone 17 Pro Max</h4>
+                    <p>6,9 inci Super Retina XDR OLED, (2868x1320), 120Hz Apple A19 Pro (3 nm) RAM 12GB | Storage hingga 1TB / 2TB Triple Kamera: Utama 48 MP (f/1.6) + Periskop 48 MP (4x) + Ultrawide 48 MP</p>
+                    <div class="harga">Rp 37.000.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Iphone 17 Pro Max', 37000000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Iphone 17 Pro Max|37000000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRg7SHhrYd7fBCk5WJAQrbJnK2hIWa_Ht34gprAb7i1Qg&s=10" alt="HP">
+                    <h4>Vivo 300x Pro Max</h4>
+                    <p>Layar 6,31 inci LTPO AMOLED 120Hz | ZEISS Kamera 200MP | Chipset Dimensity 9500 | Baterai Gede 6040mAh Pengisian Super Cepat</p>
+                    <div class="harga">Rp 17.000.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Vivo 300x Pro Max', 17000000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Vivo 300x Pro Max|17000000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=300" alt="Xiaomi">
+                    <h4>Xiaomi 16 Pro Gacor</h4>
+                    <p>Leica Optik Generasi Terbaru | Snapdragon 8 Elite | RAM 16GB Jaminan Ngebut No Lag</p>
+                    <div class="harga">Rp 13.500.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Xiaomi 16 Pro Gacor', 13500000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Xiaomi 16 Pro Gacor|13500000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0QHBFmg3n0kXiOcvKntYvTMymfsAmyzx6Ikm7ivbDig&s=10" alt="Asus Rog">
+                    <h4>ROG Phone 10 Ultimate</h4>
+                    <p>Rajanya HP Gaming | Layar 165Hz Super Smooth | AeroActive Cooler Termasuk Paket Penjualan</p>
+                    <div class="harga">Rp 21.000.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('ROG Phone 10 Ultimate', 21000000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('ROG Phone 10 Ultimate|21000000')">Pesan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kategori-section" id="sec-baju">
+            <div class="kategori-title">👕 Fashion & Baju</div>
+            <div class="slider-wrapper">
+                <div class="card-produk">
+                    <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSzjxcK_svd2We4digdK7ly9hUJcb3-xv45elQviWt_M3EIEaudiw6QB7hT4qvWcn-hzrbbPatWWY-paShGIRLZLwC4TPI1S-a4tUNqCg9O0h5yjUQ_9W5sBTtKT62pn5IHg3ZUUQ&usqp=CAc" alt="Baju">
+                    <h4>Kaos Oversized (Casual Street)</h4>
+                    <p>Bahan: Cotton Combed 24s/20s (tebal, adem, tidak menerawang). Potongan: Oversized fit nyaman.</p>
+                    <div class="harga">Rp 150.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Kaos Oversized (Casual Street)', 150000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Kaos Oversized (Casual Street)|150000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkUyRBavTguNzN5vj7X-b6huyXFm31qBGq-D7Aj1soGQ&s" alt="Kaos">
+                    <h4>Kaos Polos Merah</h4>
+                    <p>Cotton Combed 30s Anti Gerah</p>
+                    <div class="harga">Rp 75.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Kaos Polos Merah', 75000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Kaos Polos Merah|75000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnni-O609lVMD-1sL1EYEFmRuE0liIq6CBQpIzNXqLlg&s=10" alt="Kaos">
+                    <h4>Jas kemeja</h4>
+                    <p>Cotton Combed 30s Anti Gerah</p>
+                    <div class="harga">Rp 235.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Jas kemeja', 235000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Jas kemeja|235000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=300" alt="Jaket">
+                    <h4>Jaket Coach Gacor Windbreaker</h4>
+                    <p>Bahan Taslan Waterproof Premium | Sangat Bagus Buat Nongkrong Sore & Berkendara Sepeda</p>
+                    <div class="harga">Rp 195.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Jaket Coach Gacor Windbreaker', 195000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Jaket Coach Gacor Windbreaker|195000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=300" alt="Hoodie">
+                    <h4>Hoodie Black Hypebeast</h4>
+                    <p>Bahan Fleece Tebal Lembut | Sablon Plastisol Awet Gak Bakal Pecah Walau Dicuci Terus</p>
+                    <div class="harga">Rp 260.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Hoodie Black Hypebeast', 260000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Hoodie Black Hypebeast|260000')">Pesan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kategori-section" id="sec-sepatu">
+            <div class="kategori-title">👟 Sepatu Keren</div>
+            <div class="slider-wrapper">
+                <div class="card-produk">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300" alt="Sepatu">
+                    <h4>Sneakers Gacor Run</h4>
+                    <p>Ringan, Sporty, dan Sol Anti Slip</p>
+                    <div class="harga">Rp 250.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Sneakers Gacor Run', 250000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Sneakers Gacor Run|250000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=300" alt="Sepatu Sport">
+                    <h4>Sepatu Sport Flex</h4>
+                    <p>Sangat Lentur Cocok Buat Olahraga</p>
+                    <div class="harga">Rp 300.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Sepatu Sport Flex', 300000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Sepatu Sport Flex|300000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=300" alt="Sneakers Vintage">
+                    <h4>Sneakers Vintage Classic White</h4>
+                    <p>Kulit Sintetis Premium Kekinian | Cocok Dipadukan Celana Loose Jeans</p>
+                    <div class="harga">Rp 320.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Sneakers Vintage Classic White', 320000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Sneakers Vintage Classic White|320000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=300" alt="Sepatu Casual">
+                    <h4>Suede Casual Loafers Elite</h4>
+                    <p>Bahan Kulit Suede Mewah | Sangat Ringan dan Nyaman Dipakai Acara Formal & Hangout</p>
+                    <div class="harga">Rp 420.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Suede Casual Loafers Elite', 420000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Suede Casual Loafers Elite|420000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=300" alt="Running Sneaker">
+                    <h4>Hyper-Air Running Pro</h4>
+                    <p>Bantalan Udara Maksimal | Kurangi Hentakan Saat Lari Cepat Maupun Jarak Jauh</p>
+                    <div class="harga">Rp 550.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Hyper-Air Running Pro', 550000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Hyper-Air Running Pro|550000')">Pesan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kategori-section" id="sec-ikan">
+            <div class="kategori-title">🐟 Koleksi Ikan Hias Populer Dunia</div>
+            <div class="slider-wrapper">
+                <div class="card-produk">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDce47HN66dvCrtbgr53z3QUK1OBS0wfHmv7h8VsOV-g&s=10" alt="Ikan">
+                    <h4>Ikan Hias Cupang Kontes</h4>
+                    <p>Multicolor Ekor Lebar Mental Gacor</p>
+                    <div class="harga">Rp 50.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Ikan Hias Cupang Kontes', 50000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Ikan Hias Cupang Kontes|50000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLJHPelNtnqGGlJq4yk8_DenXxmb1oQGuUUDzQtc2m6g&s=10" alt="Ikan Guppy">
+                    <h4>Ikan Guppy Albino Sky</h4>
+                    <p>Ekor Lebar Indah Warna Langit</p>
+                    <div class="harga">Rp 35.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Ikan Guppy Albino Sky', 35000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Ikan Guppy Albino Sky|35000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3RfsVk44dug1sVGk9TS7gVSLh-v5LSahCSmKW2jjOUg&s=10" alt="Ikan Channa">
+                    <h4>Ikan Channa Maru Premium</h4>
+                    <p>Bunga Pekat | Mental Galak Siap Kontes Megah</p>
+                    <div class="harga">Rp 450.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Ikan Channa Maru Premium', 450000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Ikan Channa Maru Premium|450000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9YdW0khnzgihsfwSYPP_TZnLm3yWCRfJ5Zffy8QzIPw&s=10" alt="Ikan Koi">
+                    <h4>Ikan Koi Kohaku Jepang</h4>
+                    <p>Corak Merah Putih Simetris Tajam | Simbol Keberuntungan Pembawa Rezeki Gacor</p>
+                    <div class="harga">Rp 750.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Ikan Koi Kohaku Jepang', 750000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Ikan Koi Kohaku Jepang|750000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS98SObYNuxgxahWp17jyZHFc2l-RAvy-rmrdAMLN_yKA&s=10" alt="Ikan Discus">
+                    <h4>Ikan Discus Amazon Royal Blue</h4>
+                    <p>Raja Akuarium Air Tawar | Bentuk Pipih Bundar Menawan dengan Warna Biru Elektrik</p>
+                    <div class="harga">Rp 350.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Ikan Discus Amazon Royal Blue', 350000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Ikan Discus Amazon Royal Blue|350000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg_UVW0nAb8YqxlSnEQMx6s0CRgYclC8AwCTjCOgRsWg&s" alt="Ikan Arwana">
+                    <h4>Ikan Arwana Super Red Premium</h4>
+                    <p>Ikan Elite Berkelas Dunia | Sisik Merah Mengkilap Sempurna Lengkap Ring Sertifikat</p>
+                    <div class="harga">Rp 4.500.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Ikan Arwana Super Red Premium', 4500000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Ikan Arwana Super Red Premium|4500000')">Pesan</button>
+                    </div>
+                </div>
+            </div>
+
+        <div class="kategori-section" id="sec-laptop">
+            <div class="kategori-title">💻 Koleksi Laptop</div>
+            <div class="slider-wrapper">
+                <div class="card-produk">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300" alt="Asus ROG Strix G16 Gaming">
+                    <h4>Asus ROG Strix G16 Gaming</h4>
+                    <p>Intel Core i7 Gen 14 | RTX 4060 8GB | RAM 16GB | Layar 165Hz QHD</p>
+                    <div class="harga">Rp 18.500.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Asus ROG Strix G16 Gaming', 18500000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Asus ROG Strix G16 Gaming|18500000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=300" alt="MacBook Air M4 13 inch">
+                    <h4>MacBook Air M4 13 inch</h4>
+                    <p>Chip M4 8-Core | RAM 16GB | SSD 512GB | Baterai Tahan 18 Jam</p>
+                    <div class="harga">Rp 21.000.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('MacBook Air M4 13 inch', 21000000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('MacBook Air M4 13 inch|21000000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=300" alt="Lenovo ThinkPad X1 Carbon">
+                    <h4>Lenovo ThinkPad X1 Carbon</h4>
+                    <p>Intel Core Ultra 7 | RAM 32GB | Bodi Karbon Super Ringan 1.1kg</p>
+                    <div class="harga">Rp 24.000.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Lenovo ThinkPad X1 Carbon', 24000000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Lenovo ThinkPad X1 Carbon|24000000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=300" alt="HP Pavilion Aero 13 Gacor">
+                    <h4>HP Pavilion Aero 13 Gacor</h4>
+                    <p>AMD Ryzen 7 | RAM 16GB | SSD 512GB | Ringan Cocok Buat Kerja</p>
+                    <div class="harga">Rp 12.500.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('HP Pavilion Aero 13 Gacor', 12500000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('HP Pavilion Aero 13 Gacor|12500000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.0bIs5HKnGhQ1MT32Se2okAHaE2?w=258&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Acer Predator Helios Neo">
+                    <h4>Acer Predator Helios Neo</h4>
+                    <p>Core i5 Gen 13 | RTX 4050 | RAM 16GB | Cooling System Dingin Maksimal</p>
+                    <div class="harga">Rp 16.800.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Acer Predator Helios Neo', 16800000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Acer Predator Helios Neo|16800000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://images.unsplash.com/photo-1587614382346-4ec70e388b28?w=300" alt="Dell XPS 14 Premium">
+                    <h4>Dell XPS 14 Premium</h4>
+                    <p>Intel Core Ultra 9 | RAM 32GB | Layar OLED 3.2K Touch Mewah</p>
+                    <div class="harga">Rp 27.500.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Dell XPS 14 Premium', 27500000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Dell XPS 14 Premium|27500000')">Pesan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kategori-section" id="sec-skincare">
+            <div class="kategori-title">🧴 Skincare & Perawatan Wajah</div>
+            <div class="slider-wrapper">
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.6H41APORRpcqy1YGSoK5RgHaHa?w=196&h=196&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Serum Vitamin C Glow Gacor">
+                    <h4>Serum Vitamin C Glow Gacor</h4>
+                    <p>Cerahkan Wajah Kusam | Formula 20% Vit C Aman Buat Kulit Sensitif</p>
+                    <div class="harga">Rp 85.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Serum Vitamin C Glow Gacor', 85000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Serum Vitamin C Glow Gacor|85000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.yySmJmqvBjw_rrpPpnSqhwHaHa?w=208&h=209&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Sunscreen SPF50 PA++++ Gacor">
+                    <h4>Sunscreen SPF50 PA++++ Gacor</h4>
+                    <p>Tekstur Ringan Gak Lengket | Lindungi Kulit dari UV A/UV B</p>
+                    <div class="harga">Rp 65.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Sunscreen SPF50 PA++++ Gacor', 65000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Sunscreen SPF50 PA++++ Gacor|65000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.RGYuiEomrr3dx78lVVXKvgHaHa?w=189&h=189&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Moisturizer Hyaluronic Acid">
+                    <h4>Moisturizer Hyaluronic Acid</h4>
+                    <p>Lembapkan Kulit Seharian | Cocok Segala Jenis Kulit Termasuk Berjerawat</p>
+                    <div class="harga">Rp 95.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Moisturizer Hyaluronic Acid', 95000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Moisturizer Hyaluronic Acid|95000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.PzyucagNrtZrtwdOPbsVowHaHa?w=213&h=212&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Toner Centella Asiatica">
+                    <h4>Toner Centella Asiatica</h4>
+                    <p>Menenangkan Kulit Iritasi & Kemerahan | Bahan Alami Cica</p>
+                    <div class="harga">Rp 55.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Toner Centella Asiatica', 55000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Toner Centella Asiatica|55000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.-WkIP9JCMhGZZCufG92_FgHaHa?w=213&h=212&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Face Wash Niacinamide">
+                    <h4>Face Wash Niacinamide</h4>
+                    <p>Angkat Kotoran & Minyak Berlebih | Bikin Wajah Cerah Merata</p>
+                    <div class="harga">Rp 45.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Face Wash Niacinamide', 45000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Face Wash Niacinamide|45000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.w4H0pAafvc8zG5B_O0tpJAHaHa?w=208&h=208&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Sheet Mask Korean Glow (Isi 5)">
+                    <h4>Sheet Mask Korean Glow (Isi 5)</h4>
+                    <p>Masker Wajah Ala Korea | Bikin Kulit Glowing Dalam 20 Menit</p>
+                    <div class="harga">Rp 40.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Sheet Mask Korean Glow (Isi 5)', 40000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Sheet Mask Korean Glow (Isi 5)|40000')">Pesan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kategori-section" id="sec-tas">
+            <div class="kategori-title">👜 Koleksi Tas Gacor</div>
+            <div class="slider-wrapper">
+                <div class="card-produk">
+                    <img src="https://www.bing.com/th/id/OIP.ctkgVWApoehs8IAHNUO4KgHaHa?w=193&h=193&c=8&rs=1&qlt=90&r=0&o=6&dpr=1.3&pid=ImgAns&rm=2" alt="Tas Selempang Kulit Wanita">
+                    <h4>Tas Selempang Kulit Wanita</h4>
+                    <p>Bahan Kulit Sintetis Premium | Muat HP, Dompet, dan Skincare Kecil</p>
+                    <div class="harga">Rp 175.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Tas Selempang Kulit Wanita', 175000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Tas Selempang Kulit Wanita|175000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://www.bing.com/th/id/OIP.Ox9vIBrV1xcbcYo352M6IwHaHa?w=193&h=193&c=8&rs=1&qlt=90&r=0&o=6&dpr=1.3&pid=ImgAns&rm=2" alt="Tas Ransel Kanvas Kekinian">
+                    <h4>Tas Ransel Kanvas Kekinian</h4>
+                    <p>Kuat dan Stylish | Cocok Buat Kuliah atau Jalan-Jalan Santai</p>
+                    <div class="harga">Rp 130.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Tas Ransel Kanvas Kekinian', 130000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Tas Ransel Kanvas Kekinian|130000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="data:image/webp;base64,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" alt="Tote Bag Canvas Custom">
+                    <h4>Tote Bag Canvas Custom</h4>
+                    <p>Bisa Custom Nama/Tulisan | Bahan Tebal Gak Gampang Sobek</p>
+                    <div class="harga">Rp 65.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Tote Bag Canvas Custom', 65000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Tote Bag Canvas Custom|65000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.6FCdQcp0Cs4r1he-D127lAHaHa?w=216&h=216&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Tas Kerja Formal Elegan">
+                    <h4>Tas Kerja Formal Elegan</h4>
+                    <p>Cocok Buat ke Kantor | Muat Laptop 14 Inch dan Dokumen</p>
+                    <div class="harga">Rp 220.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Tas Kerja Formal Elegan', 220000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Tas Kerja Formal Elegan|220000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP._nVr-asl6VZ_9ZJ_1xlWcAHaHa?w=208&h=209&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Tas Pinggang Sporty">
+                    <h4>Tas Pinggang Sporty</h4>
+                    <p>Praktis Buat Olahraga atau Traveling | Anti Air</p>
+                    <div class="harga">Rp 90.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Tas Pinggang Sporty', 90000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Tas Pinggang Sporty|90000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.-8zvxxyN22S17QMLPSJUmAHaHa?w=208&h=209&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Tas Laptop Waterproof">
+                    <h4>Tas Laptop Waterproof</h4>
+                    <p>Lapisan Anti Air | Muat Laptop hingga 15.6 Inch Aman Terlindungi</p>
+                    <div class="harga">Rp 145.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Tas Laptop Waterproof', 145000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Tas Laptop Waterproof|145000')">Pesan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kategori-section" id="sec-bajuwanita">
+            <div class="kategori-title">👗 Baju Wanita Kekinian</div>
+            <div class="slider-wrapper">
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.UAR1iQ0agc4BTs-9_aeV_gHaHa?w=209&h=209&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Blouse Wanita Korean Style">
+                    <h4>Blouse Wanita Korean Style</h4>
+                    <p>Bahan Adem Gak Panas | Cocok Buat Kerja Maupun Santai</p>
+                    <div class="harga">Rp 120.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Blouse Wanita Korean Style', 120000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Blouse Wanita Korean Style|120000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.OqDr8tr42f2gy5a4wf3zJAHaJ3?w=145&h=198&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Dress Casual Flowy">
+                    <h4>Dress Casual Flowy</h4>
+                    <p>Model Flowy Nyaman Dipakai Seharian | Berbagai Ukuran Tersedia</p>
+                    <div class="harga">Rp 165.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Dress Casual Flowy', 165000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Dress Casual Flowy|165000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.WuTcmxVjlvj9OI0r8O027gHaHa?w=208&h=208&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Crop Top Ribbed Gacor">
+                    <h4>Crop Top Ribbed Gacor</h4>
+                    <p>Bahan Rib Stretch Nyaman | Cocok Dipadukan Rok atau Celana Highwaist</p>
+                    <div class="harga">Rp 75.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Crop Top Ribbed Gacor', 75000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Crop Top Ribbed Gacor|75000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.v3vt3YvLYnm9O-nWfjPwPQHaHa?w=208&h=209&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Kemeja Wanita Oversized">
+                    <h4>Kemeja Wanita Oversized</h4>
+                    <p>Model Oversized Kekinian | Bahan Katun Adem Tidak Mudah Kusut</p>
+                    <div class="harga">Rp 110.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Kemeja Wanita Oversized', 110000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Kemeja Wanita Oversized|110000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.8ZFZmmff7saFmxlPpaJWqQHaHa?w=211&h=211&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Tunik Muslimah Elegan">
+                    <h4>Tunik Muslimah Elegan</h4>
+                    <p>Nyaman dan Syar'i | Cocok Buat Kondangan Maupun Harian</p>
+                    <div class="harga">Rp 135.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Tunik Muslimah Elegan', 135000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Tunik Muslimah Elegan|135000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="data:image/webp;base64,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" alt="Kaftan Batik Modern">
+                    <h4>Kaftan Batik Modern</h4>
+                    <p>Motif Batik Kekinian | Bahan Adem Cocok Buat Acara Formal</p>
+                    <div class="harga">Rp 190.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Kaftan Batik Modern', 190000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Kaftan Batik Modern|190000')">Pesan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kategori-section" id="sec-celanawanita">
+            <div class="kategori-title">👖 Celana & Rok Wanita</div>
+            <div class="slider-wrapper">
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.vMiAPewmB-KDuyAORlvAdgHaHa?w=210&h=210&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Celana Kulot Wanita">
+                    <h4>Celana Kulot Wanita</h4>
+                    <p>Bahan Jatuh Adem | Nyaman Dipakai Kerja Maupun Jalan-Jalan</p>
+                    <div class="harga">Rp 95.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Celana Kulot Wanita', 95000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Celana Kulot Wanita|95000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.HfTCSI6tv-S6nHKuvjuZVwHaHa?w=209&h=209&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="High Waist Jeans Wanita">
+                    <h4>High Waist Jeans Wanita</h4>
+                    <p>Model High Waist Bikin Kaki Kelihatan Lebih Jenjang</p>
+                    <div class="harga">Rp 175.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('High Waist Jeans Wanita', 175000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('High Waist Jeans Wanita|175000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="data:image/webp;base64,UklGRgYgAABXRUJQVlA4IPofAADwmwCdASoOAQ8BPp1EnEulo6KnpdRc4PATiWcHBhUELwLoEUgx2THlm1h95z2F+eX6RN0OS+0ifXuB/cPEayJ7i3tvMIvv/uPOL7Df9v0ZPRT/keM59i/73sGfyn+7f+3/J+8n/p//Xz5fs3+/6eb2H/uR7I/7CGgPPbgvVT67yJfZRl/2GC/AjJezeKEpLSC8nVzBCkGGNSk0F5Lyjkvi+ineVEKuldQbE1/dLgGOj1VIV2xd/L4tqfU00rNVRoykLOMC+6OsckgEVvn5bEu1ZShosrImwGVqfuxiKRYRYibIqlnJd/y8LrEEZSj54uogunPRXCPkbe7hDhpfw+Q7zQywJHvO1lpF+vpMuByRFiDX0TJ2w4aT6PxR5IG74uxn2/1kEqqWiSUQAderd78RHlBO4DBlB1FiUr6g3oM4QfoGSaMOsB3n7w2+Sp+T5yzViwaTLSZ/03TBZ63j+j/kA/8LTiDTTqH4r1XYC1vJeqMbBm+i7XhGRZmTxrSOP+hyLn5SLNEEF1voOJiKmGewLtpv0hTrQt8jgUSSCs2rWG0/l7+hPpXeBhAIDPr0vc59EGw66FWQL8WEaCMAKXt8C7I6e3488hpVfB4469sCCUqHIgokyUVjwnIckShTafh0ZbYyJbccNeRejoJECPA/l707xhVJHknYLf5sxzVSANA4u3PGNQkHHqSf7LTIouF1AjpPz7HVZSZaXX8eSmXREwz0NHwSAX8v5gbrQbRFRZ7vpXd4P/tnqA2d0i23Z73/72CVDs7Tm3E53Kb+WKbAKyRQkCom9F2TQ8Jrz9EU1CoC5nE/pMn47GAP0vAJ/2Zd/iUnidL/OHMJr2VCrclAJ0EV7fcXITtzkK9CQ9hnaU9xslegfqlX77XpvS7ioXfq5IX3MJGYk0cUOj8Qh7Kcnvk+LkbY2bp3yjLGjdn8aq42UBLFE3yLHRTzhtHKA2TpgDZuLYbdCGB684Kd7IMzGARVxpaoNc0tGRG9xek4uGAiep/j7iVJw/gqZQuoZLAsm9rR2ZNlacGIC1gcAeFKjcHGdOyOYtV+wZJFis6gy0BnUFvugbh8N7Tq1Up0hM4MXShLRAufa8MMCbsaXshxfp3cxXcDNUFelDqDDbH3t4OQoM+mndT2ksvP8sb68Hf/lGd7vccNz6ek9ehmlt43h/2ymovciwOUoiocmuVJ2Fqq8r87Qa58igjO6IN8SkkN1p4AwG6KebpicIzo6sOoIamo3NnH8IKRZhkM0hzmatEFVdhxk1eKqm6X39D5B2vJJkdUDmUn3/d7zVjHzyQyCMvFQOQ9gD0mS7SLVcCKU0E60iUluQdxND0THoM+H/vUgzD1QPboj4crl+F3obfYrvVTThAZy8SiP+ngZvJJuGH3U2aayBVl+Y9AJifcMZZNU6pedW4LhjJPWXl6Rwvub5S/4akjQlkP/Oa1wO/BrheHBOuJF8T6wgl8cMWQjF2R1S/9Wc1LAGLhvVX0cIPzviyUMJ4lcHhmi0axutLeci5Kzz5SofdhcMLk3/Uj/OcvGfIo3xy8YWB8k838aB392267tx8NOX8OhD/OMg/Vbf+lIIxp1tRe7eOckDAz8xRe890epP2W+/AescsF/n+7lB6SdCLYVmU3M8t6Uvx9OvBJD3/tG1a3xk+a3Txe6dkf6Z8shOb6YAD+/CI+PsNE5F8vMn/PhgGLVLOCGwL0vk5egNNUmurXLp20H8T5gqbSaE9zhI33yFLBqcLLe9XuA9XHgsDDfe90g1a15k+Dm3c2dUV3NJpmIhydYUfCgK/FjuuvuWhRARBuMSL2qoXzB8LPM3iNtBVId8aFTQg0+FocScZztV3Fm0O9mCMxXaGLALq8WGmjTHgQ4b8XpLIBoIfWU/rJm09oj/C7tEw2QWI6ejpPuv9KI6sTHdk+jLS5mV63pZCFLLlD9EtFTuZcf8IcOIJ6sSJDJ6z8+vHNV6l2NyDf4V2x8CXvzWJNJaNZTFrFySajJTv2fCpJ3mg2VMdmr/kyvVVz0t5irWlcFvvuPqpF3c3zc3zHqGpGdFxdkEu4Xv1jU9uhE0jM/VTI1+/tTrQSEUYjuBYjxhyQG18f43Cl4+OVKhc7FYctGYSFVpsgftgUaZWzo5cE6+c5xkbzy8HAZ9oQ57EFJcJU5dVQm5AL7Xp+wBX26CKmZa4i2gXJUN3AT13LQemsaGewctcM4Qj7X7XF+n27py0b4rd3JlkK4fmQuW7tcBgUuPehSFrDANrNUNZ+LD6zhkqKhyhZTzDFEe9Pr+YjfWkxdMAY7jpxFKYy2p5obs2jyjqJHJv1r/XlbBblz7XJQ8nFssAejnIQhp+lb4/a2sAyuvF5uGmOg48SjrzVNo/y/0wpZ4q9GUs1umMs7uAqOXzCro86vUvOvu/6zb5CHkDmeo3dQUzRNJh7Rs2eg0y3oOOroglqjzlMlI8XO9M4JwHXNV1ztHU9EGEZ+tTrXb/BrpNpUikb+NA5KjYc/pu3SWPPmJaN+3eCMRGWiD8ihThf1ovB6+9o5siW5dvznYxdAfc38OVwZaVyiEpGKbeIe56JUTIKk1g6Z+wFS6kIofL4HMk6psG3l2vHLDxa0ZOdo/rTXisnoQX6XWcp2ttmemjFg+alA9jfp82oj7X7K8/1PasUNU80MteoGkA8ktIzBXlmeNeaD3cxVm6C9bTSRc0V/TanZiW/6toRQr1v8Mbr0a4uoTEGgltorefrJIeyP67XJI8lA7kGfkLEEnIC860+fyRDQkJl3Gw8zG5dpMG/wqbAus5Ms9bmqgXBZWyeO5DoKLlYC9adGwlE8ze7IW+6snbssjkxvy7gmhbK5oeBXP6NnRuuRasy/usQAKq9hKbs+aR+IqsjXFYqUsYPhpzPWuRAk8SACp4Xgg3jWsQf1txlyYg4Rd1gYZiGBuTm45GYHekFZNSeffbtbFlZHfRrgMtxrogpaOPXRZM84kanvAGQpPHhiylYVks/XABQ5JfCeuwXMuyux0e4gWOyvzNA7dDFncWiWR8hKjbr0Afo/elzfea16XT8/LUYoYswBMT540lJoQEFkKv6aqjta7iYNp2tfTryptX/8gR29lM0A6Yh9vOHRlfpqvI4MZaptYKAKw1qcipjxhH68ivX3mghPmkYJcYgoz+R0YLHrTkDhOqNVKY8RMB3my1tdsyXlL+CNMiVqC4VQ9PJG9Gh4kEXkpQMza02TQtEp2/JIW8FWQcmoV5BAPEDin03RbeAazhU/CtsucYV3PJrsa3izn6/qfyqSiA7Dk70gnCzlOVCAl8Np8TltdnpYmjXc2mCZtocoUgYDMAHd5MFvMuUIQi4dhfOjBFvrK7sCkMeAkn5pXvou8S6jh/VKSD+qfwrg/br0Jmh47tgeCDA49r6fD40kg89zN0SzZjVcqyxuodafKrg4O4lhSd6xDQ134lrdE9C+g2/kS5JvPUZn8SqC1Gkln1ym8j5/kte8wcNdhmzVNXXdqtGjoaUufz7vPoA4+MKE4jf+6hTGUpb1f8F4XgZxPIQVS7lZkie+gOA3jF6S02gbtV7DgFRKfjYiwCgmI11nTZroWlHx/Ym3olDP0P7XBMm3IW6U2ebZ8+crVZBJ8/knOAlmPGonu5Sxfpecj3KhjbriCpOXNppcYrHQSViiRpBo1sMINk2R/6e44GWjMwtSzsL08OXQ+O9iM9BJho3q/u1m4bQ80+5a5PktcEhfwWWYTL0DhF+fRUAwdQ9Lt70xPKgrowQJifdQ9EFLsq9gNx8JoBaznAyG2kyiX1E9YuU/iMICwEmvIwGSb2HvMA4F6opaYBlE2V5jTxMrFi6RuWjmttMd3L64getoa08JEKFA+iPDvLfvCPGBAnx/JSzBTlMGan1iC0LdGpuT+Ry0fBNl2MLYuhXv4zgZlaIlcdC2A+N/5GOKx6JefnCEWrZS2dUhAMROyyU0969UsJ19iyLEJAsFKl6H8nRe4NeHuUt3Kg2yBneXj30QavvE3z1CVzRp2gol1zdRlf99L+fEhO18rygJQvtk8sSjAffXWpkmU/3Mh6zflwM3kL7Q4MNiwsA08U6C75CM3sCUfdBJdlYvR5MTwQCAtR/EtxAY0afroU51bFwXJ9A6aEo7A++lzH9TcDf5G00hxiF517GkhUhTHuu17Ym0vjCGovGFQzRVJxT8FbiTMUlQk5eCRdq17S7BChl01kBsLDqxtAtu3MKbjiZia9/Jxl+zbeoQPeW9SogxlHncWc09rnUXjJ57WEsxk7LZ1uS1ZVWm67dtfZxzGXOQsgzubtxEI8NiJCZwrFAUrFjso7ycD7PbjhePxL7u8xmCS+jooYbOdHOMsgYA6Ub+8faBSHk7JB1vwSNc2Fr+UaC7jE5WSaoPH/0Utw10WCSSBscYvdAan0cAf1u2sSPNnRXE6i5JCbkrDcFmHKuqGpwHWeJgcHtaWCGqJ91aEtMF8+GJAz5wBEweP4mtbzvvFaOR6ouZX1ILv247c+/a89GYQSAVHQstPprS9B375ThRf7G/c1x/AiUn11UanfI42bLecDNfRAmkaUzIyL0u1XtWqqw7VbaNDmyg8Cggog/3PkAYgGMM4MGxIpo3uuTtncF162NGe960UBiktIq8pV86leLoKDNSEvwi3LEADFFlJBKzKb1MuxwH0eIpipT5WKjVtNlPRxmmr3Srm5CsppQU4W2mk/5F5yL5AN5Y+YD97964AV7owPZS1H+0NppPVPs6MBhM8tgHdZHusbD57FAvV1+yxsgZHjGs94zOItDLAEwzNPhkKtkJ8mU+umx8YNe75KqyITieqe3qav1r8adxihvrlvrBBBTTDXfJIsg57k9+9NiBd2aPIPTU5gH0xE3WEdphpoXhtofH2dmfSP4x7QnvrmVkrhvDvYvu3v+PiLPKZA+2i3B1UKTugnIP5XaSmtFsXuZWhJPUdoInOs3Mb/lINAs+5XJiioB2e18OmE9JoK5Cku3aHzfOtl9xCD+9TUoDPfUieMIsERWyv5wgXrZoHDTbR0UTxeuUm8zoG7Y6hb/5B2Ua8AMRvBVIUsfy121PuwlJVnnMWZtGPwcVLWVyAKGqi32pQWWa0d8a6m55Lsv41EeCcH6rfeC51KDK/rSdHYJBs1iFk7qxtue3rf/txmNR3Ip63kD7p68LL1Jk/xHkhGvLaWkuSHKul1xk6m1hrmITrOZCSjZ9n6t09WSdzRHSbFayScgtIg8zNwayy/CY/6iDgLM53nrrpmOoJ5Ky5j6KONcspAevvkKXB3Y2btKuLpWEBqczhNbPRopeKkISryL3oKecTLYtFn7xkGbtil2tfXdG7gfHM8ESd5gCX3R/yXAl0qrZK1u6kMCGMHQnl6WWgt+qKlGfwBEnGW4/4B0oMH9RcKLKbzISIVxFmAPh8dSYkBaeCl/qfaU/mEiHhGVr6nYQPZ7uVI2E+egd/AiW+RMLY4S5RPDejSqIYYSB6vOTHaT41nMHA7VOI13JBD+fssue4FiEJBm7kVtpGPC3/5Ymrq3umJS+EtLwUZgWujAfluFpO+X7Kz91Z6TGh9JLBh7dMpCKTZ+u96bZD6f/Bcfw5EPh1On99BiBoahM4g1cAAgKFME3EJ1mZ14nOfllZLhDHTQhBS9ctYzUAN5TLQKhTDG+WWuieiInbD7A2/gBiBrWOx68Eqa2jbJhlvGbJ00YXvO4K1I6LeRfwuarIMOSwXwQfgFSbl4wiRqS869seB+11vdDlpBXjBVUDYfsQLJbgw4JfHOiv4AyUHIJ4vqRRk9v5mrKPM9cJuyBuHPcngBzhtmOv4xAmathe1btWNpJCZXplfq0OhVRJSp4rzSqD9V5y6JZlt91AS80Gg1/kpW+qf8zlZ/Te2ZBHtZOjdc04dm5pvo3EBJLRA/uGYpsS9x+t1C0ZcCIqRIcPYHGBGgClr42GamSQy/u/Q22JJvVJW9RHD2Qek+dIEEjTlSwZonxoXHh2GCLC4hQft3XAql7c88SujrxvHfUDtuDYElp+1SgDc+9TzCWi5+6/VblOVrKqVzOi7ypvhTMKR02a+SJgWGq7ruV7Q340DoFlGCDRCQfDwc3Z44obQqKcEKFHXuEMoRyE55BwF2zCiYzAAzdrC8jZCq6DAmuTBxPq+29j/cRsNEz7XsTl3WPWEvg/pDXSNQE/HmI29XoJPZOtt36Sdth+HVxNfvjOv+8NToP16/Oi5W33esD21iGYd0Rzm4HRj02SwNPxGo2TDkoe54w9c+loFxlOxyg0HK1Uoi1eLXHEXKIvoz5heEnKNloYTK7hs/Zmlm5MScleoSHwm3QKXiEPguqnz8dzfdLMIqQ+FAsC9XMfXPUHl/GOX9vNNHVBSg/fqnS2g/bx/HZ9Z9GNxeNdo9Cck0C70EIlAvHKz/HHqP8qmHRi+wg9s3+8B8Z849I8+E+a2d7OWN5JlVz+M2o349F/N27VNIBXzfBy7saeHDZJmd1t0EHLNP7nsEZPAA6FLUTvp0sqJd8lFAyDTTelELRuowuAudqk2VFDnIQR0byVpQJl1xGZnvvXtMTUUJXdw2ixZKqZl5cjxL/p4xx7cihUTxs9nQ5V798icbOF/UHC6c8gIxWmVFbWuevp5hq/xnT10StMZgTs7mR30urKMrArtP562LZT9BrIc6FjJu7Pvr25GezMR6hHN3uW69q8FXTDAeEW0/YHjg0YwGFRYrfQ6Lko7TqnzYfLUbECevPjloMr/4B9tEdJgGQIDB3bmDPunj0M8KpohjNcP6UyY8qEserYpaLejojH2K5AcQX1rjKuqrb6HrbRaC5ky6l1Z1VRmxM147yl1bCcyaqKM1ChOzHOV9xJbvMBv756DMxnnZkhqAUSGtNe0UhjMpxdHpBCanp+Kc1YB2+3ehyEzA3LpMsM4QrrKJw0bO2ggAOciI7emYeQO2ht+A7fUrD8bVo7i0H/TK1v2K3+fyXSOhe7azBjk0YF/BaisSqB7Z8b9/ZX9d+WAxTVLfgVlBkKgAnVehdpuq+AvY3pPpYJIig5oaO1m9W0U7McUmDogxNqpqwc9vdPcBWDhNTdc6Zb8YEFZuKPnV2LJioHzvdhkIMjgEljdpI19s9p3rgNs6WF8Z7XcCeKv/lFPpQmWUN1PHx3QtESn5Fw2tvLudZthOn9v4FCT+S0B9dbP0wEzSqcLq6eCCwNuoOaXU66mYC9a7fQA7k1wSnujh22de8JSwwWTfbuEx/MhnjfO/FCPBYHpLaYkazpyGigPK1LcAmC63d0LmALCDbKjVC1LXWY5ghjlzrX0iR4UmRFQLqt7UJy4LPD9pF3ZX0kN4tt503ImHY6L/zeqe5yGgSZThdx/6jnJM/whecyo/0jJjPohu+6fdVHShvlx2wLWxGoYe3oC8sZ/XWCYHhOcCkjbGMveDtaJ93m6W+i4t+XbYRHzXfnVaGrs21PWhBeu3Y17Cgwh4PgQZ6AZHuv6edg/yfxXQ/+uiu7GfnOsnEf29MGn/2sq/FTFNlhKpfiYx8Hr5e9e5ltYUFWy/qjKW8NsIB/jEUeJqucx6yMsOcRuER67lAdGHc5PqACZesX0ISMwHW4leuZGHI0yn2/a2+23lgj7r3Q6urtZ66WLg/IZnLCbX8Nn5WNLFoC7IxsnOBWkLtOeOjjK17UTOhfpKhq4Q+CIDAEovfnrC9kofNYgj3HwLWQR6agO/RI3nueFg6p4hTA3gEeev4zimU6gD9xEw5v7nLaeK7JYuVBfuqKLp1aPcaI88t3C7uEq1TarrI6er3rrbGR0q5TFZ5eU4Fut0XC4I9lCX+aum98lcrCUmQJiUYv/PP7GaZeTsUZn0KsuAnDTWFO2UmkZ/D7ZxOn+hmwinzxHJ3SdJqBf9ctmrXyk6eyIHvaiazKU2PnPG7C3pedTvelFhQRB7Uy3A1BeZiMj/2thuY3TmEoAElKiKRpTkAwxoPiVKHWXh3Xb/Qe88UinkPn7hI8iZd96iHYkuLmzZH8AiSD73/eop7Iyy9wwDvisYTgo/+pb2ILX4Viep6qbvSRycVysliVqMtkLxH+OQkykjxX8xxI4WIEKTh3deEGUeDQfJvZEJOMGOfm5jG3dbtaxZc3852itNbQEZ+7poFexmOu3XDPsZK3Xjwo6i1JT2tUvMUQTMd4mU7BCZyPbexcmewXT2LdZBSBYre5bEAawBV8s31EAQEX4VQaP/4YVOHjKzaYUsBSbXCy+dNo/wRqYT9ZhoyrQYi0QFBS8lh9mItXg/eq/quQ7G1BEAEMhkZZk130msLiTIe34JsmkZ5iiSr+m9yUTbCya2fIEpn7SIKR8pfhhsL4d/6/diUbYjehoQ+idHuqiOMfyTn8mN/kLyLE/pZ+TeXnlyX2aZyAlfSkiWVYNnDOnBxZCdzlFlNZECatwo4UoW+DV0UvUqzZbSaGv+dFPXgAQtT303j48/xH6gHJKIyRY2bTkPJSi3+TJaBs8XHxweKbGc2eUaquwGKYw66yS2pJ0Tomw91TL+kQIXjAi1XdgkI9bKkfEjeNREEsJiLyq+s2yHJv5yWmHybzzXjXBXD6Cqfg9etMG6/VkOZZe9999bTmmCwA7YFNZdmipmJ27xkIKsL3rtZPfWDt4uR+qNE1S2+amKN5iml9pZCwKLpWUz6x3hsAOpeKgsbAqFH/LVxq87Hy0EJVKEZuHJyUY6V/TAcbaQ1s6Lx9XzxE7HrKaZCcpcSGz2Vza5PRSsvJD2UdgxRhwAKgandZ44gkenDcEOiNoC+Aywr/bU8L3pMbY12FEnWlVnuIUvo2Pxj87raGbvdZVew+4G2hq2Uin7T5RoTxMvs2539AN7IVsjgnGT6t7W2R0IQqP3yhQzZMdTqIODYcrEuNMJcbkTL2h5Yh1VIDEaWi80mg8YDC322/oD3gDYj8Fh5N/dZwmu/1U7EQjFLSingQJ9KPya3AVZdjr0oPFS8e6ib4XkABMsvffxwArGFHYvcyICB+FsGsi4CxbQIWfRTw2YwvagcM6Cw4We4KEC8ZxVgEz8EuCx9Ca5QoWphcw8owCFr8jYWL5d30zkuvBrf9mQaKqz+OOfXmSK7dDso0Q57JXyCKnjhNXIhoaxIkiwAYJeVxH2rS2ueVg+8aT5v0bp5pCtlztxcBXqUxJCK0RAm1sjHR8z/CdPtx/SRfRHqyh6It7XdHyt9E2rIgNBXcihpnnBGGnHzeJj2Kf23ELKtwdITPwN99l5TgG2jp1CtCmN5Fuy7VpM+LbfLmo6/di5QNi64h6J+axoZz+SR3ZS13srKflrQmuXXMpOP7rgXu4ulnz4PMtIZx7EY/qZM/aqe1yLy7d7zrHG5vpAtPCv8UeH3H5K6wmuvf5MCd5/rRK9liq4QQJA+Eus68qm+/zKFl2ESdWrUTQec9SIxNgaMmok34ycfUoOMCqg9/lvguJFrj2EuglxwEPd0rsPmBOrBHvIRAgZ2a7s3mSZKayVfCVnYikIdtluJTb+M4kTq/8nbscq/TmFEqC4Maef3vIj59qWAVW6ULisZRIaE8XfQ8bg8xq5zvap+bebQnZFDvURZVkQIavMiQ1oxybAIDiF0me5Lf44l8B6yLuQJ0Xe15mO8nU/NiuJAs1YGqPhE/+vZ41A7iH+ysyKyadXA3neWD6F+giUMIhZGanIFygUejnp2ro+Ff+tGh9gNEOlukOB1R1Ij0tt/S9MBA4jpTwN4ILtH/KXQLkk7ygis5yt2wEdShESgA0KybAsy8vibBeFBF0Cun9cZcSm1sDuGzYO0KuEBL0sTlcbsS/+xvvXRlxyWMS9mCWKaOP4xExdbRwnhi7GjpDewEbYUhrY6azd51GELX5+bju22u+iGGkvvvicxXkLr5FmLXcDdgSDCZ/nYlOnXeW7rPlNEAAzQup2HTp9OH5+BwuwF6byfVJ13hSqqWOcE4uMwzXbyrJZhBNtmeIxoLfihmWnzY51EyZYiHBCo5ndR+DbnckS1THBlMGOzK/YRJuHxapMW7ppL/aGQr5sqcIHSP+4t4T2F8MhMtY/en7U97yPYdH06L4zLLDQOMGNJ5UaXm7Xc1NBralEGLWKJhzoWgHGL7GlbMHiJHWSBvk1Dva1N/wtrP/YsHpT8ABIXU3nTPK/IQM/dAyQ6gxbWc1fNIINqPxNubhnNIRvWeBrrotE/IoXpivC5dYX0vVXjTHbfqaXflwuzRXzhcQmlWGoZs0xjvKiCNX8vjrIB60y+/5k+JwlOFv5qAVVvkxFdL4k95sb0KN0uxTOnDF6KQMx98Tjdrar0J8poqDMbAjk2Jsth4rlm2cl7XGAADABPsjhGQ2PskRhHYBOwyU5gh40Y/pdX3r+kblEm4LFT30LWMOBnMOx/Kdc8ccJ/PlB30VflB8lUwPicvl9jd8XIPOhVRWp45pXTysumNuWpzYL+VS46q+sqc4H422RDs7SeGt8EXs731dP4UNELaGQtOUVSr1JejWFi6MSSwhiJiIz4E1jkoZZnuW33/77dheqtzB7gis/KicjS+hdvHBxGl5pUDn4IhIgLqZBL0IuasltXsi5MNubng0pdb+zZc3rf8SgD1hniCFZ+PmGyy9JH+jDcJ4uzuigdtqoLBLyuixD7SG/1T8Wxn8ZVFEmCoSnIuz792F3VgHWHfNc36K4grfnObUToRgZOzAqdQi6U4zwMBb/TMMliDHxdN383vsgCFqTAsKKuD+fdfe5JaJWhzc9+hzbvZKIvnbtlwrksdXIcLcITOSp98G1Y/WPiGvOO2n1ljzNsN8nKDrd/0+mhHrd8W4VRQUR2Z/XLEVb+g/ctmEZwHwIP0ADIr/igBcMtIm4lvA+j/xHRHSjhTtyJDLkY53sBiFQlT6sJq81obdXps7tZ7t3PqUALcRKAAPgiaWywP+RZZL3TAptDMl/tbrhFBX6VPSOtXAKdsMb7dDn5wAAAA==" alt="Celana Jogger Wanita">
+                    <h4>Celana Jogger Wanita</h4>
+                    <p>Santai Tapi Tetap Stylish | Cocok Buat Olahraga Ringan</p>
+                    <div class="harga">Rp 85.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Celana Jogger Wanita', 85000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Celana Jogger Wanita|85000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.w57KoumU7mXLET9V_oqy8QHaHa?w=209&h=209&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Rok Plisket Wanita">
+                    <h4>Rok Plisket Wanita</h4>
+                    <p>Model Plisket Kekinian | Bahan Ringan Gak Nerawang</p>
+                    <div class="harga">Rp 105.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Rok Plisket Wanita', 105000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Rok Plisket Wanita|105000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://down-id.img.susercontent.com/file/id-11134207-7r991-lpx8ga2jlahc6b" alt="Celana Cargo Wanita">
+                    <h4>Celana Cargo Wanita</h4>
+                    <p>Banyak Kantong Fungsional | Model Kekinian Anak Fashion</p>
+                    <div class="harga">Rp 145.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Celana Cargo Wanita', 145000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Celana Cargo Wanita|145000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.vJDbAiOq_sp3RWFLyxepcwHaHa?r=0&pid=ImgDet&w=184&h=184&c=7&dpr=1,3&o=7&rm=3" alt="Legging Olahraga Wanita">
+                    <h4>Legging Olahraga Wanita</h4>
+                    <p>Stretch Maksimal | Cocok Buat Yoga, Gym, atau Lari Pagi</p>
+                    <div class="harga">Rp 65.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Legging Olahraga Wanita', 65000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Legging Olahraga Wanita|65000')">Pesan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kategori-section" id="sec-hadiah">
+            <div class="kategori-title">🎁 Hadiah Ultah & Anniversary</div>
+            <div class="slider-wrapper">
+                <div class="card-produk">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP.fWkBU37oITRkK-wGg4FK3QHaH4?r=0&pid=ImgDet&w=184&h=196&c=7&dpr=1,3&o=7&rm=3" alt="Paket Bunga & Coklat Romantis">
+                    <h4>Paket Bunga & Coklat Romantis</h4>
+                    <p>Cocok Buat Kejutan Ultah Pacar | Bunga Segar + Coklat Premium</p>
+                    <div class="harga">Rp 150.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Paket Bunga & Coklat Romantis', 150000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Paket Bunga & Coklat Romantis|150000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP._BxpPaf8dmdSy0clhOYtDwHaHa?w=209&h=209&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Boneka Beruang Jumbo Gacor">
+                    <h4>Boneka Beruang Jumbo Gacor</h4>
+                    <p>Ukuran Besar 80cm | Bahan Bulu Lembut Aman Buat Hadiah</p>
+                    <div class="harga">Rp 175.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Boneka Beruang Jumbo Gacor', 175000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Boneka Beruang Jumbo Gacor|175000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.DmmJ8vSks6to4kSsS5gs7QHaJ1?w=208&h=277&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Buket Uang Kreatif">
+                    <h4>Buket Uang Kreatif</h4>
+                    <p>Bisa Custom Nominal | Cocok Buat Kado Wisuda atau Ultah</p>
+                    <div class="harga">Rp 250.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Buket Uang Kreatif', 250000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Buket Uang Kreatif|250000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="data:image/webp;base64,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" alt="Kado Custom Mug & Tumbler">
+                    <h4>Kado Custom Mug & Tumbler</h4>
+                    <p>Bisa Cetak Foto/Nama Sendiri | Cocok Buat Kado Personal</p>
+                    <div class="harga">Rp 95.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Kado Custom Mug & Tumbler', 95000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Kado Custom Mug & Tumbler|95000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.jZwGgZXCTojv1ofzk-a8yQHaHa?w=199&h=199&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Paket Kado Anniversary Couple">
+                    <h4>Paket Kado Anniversary Couple</h4>
+                    <p>Isi Lengkap: Boneka, Coklat, Kartu Ucapan, dan Lilin Aromaterapi</p>
+                    <div class="harga">Rp 320.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Paket Kado Anniversary Couple', 320000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Paket Kado Anniversary Couple|320000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.xAv0qJgA90yiS8EF6GluQgHaHa?w=216&h=216&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Kartu Ucapan + Lilin Aromaterapi">
+                    <h4>Kartu Ucapan + Lilin Aromaterapi</h4>
+                    <p>Cocok Jadi Pelengkap Kado | Wangi Lembut Bikin Rileks</p>
+                    <div class="harga">Rp 65.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Kartu Ucapan + Lilin Aromaterapi', 65000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Kartu Ucapan + Lilin Aromaterapi|65000')">Pesan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kategori-section" id="sec-jaketolahraga">
+            <div class="kategori-title">🧥 Jaket Olahraga Pria & Wanita</div>
+            <div class="slider-wrapper">
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.I4U6Y6Iu6sb9S4IVpu-o1AHaHa?w=209&h=209&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Jaket Training Pria Gacor">
+                    <h4>Jaket Training Pria Gacor</h4>
+                    <p>Bahan Parasut Ringan | Cocok Buat Lari Pagi atau Gym</p>
+                    <div class="harga">Rp 165.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Jaket Training Pria Gacor', 165000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Jaket Training Pria Gacor|165000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP.jB03Tr6fP42VjFOUZKV_9wHaJS?r=0&pid=ImgDet&w=184&h=231&c=7&dpr=1,3&o=7&rm=3" alt="Jaket Olahraga Wanita Zip">
+                    <h4>Jaket Olahraga Wanita Zip</h4>
+                    <p>Model Fit Badan | Bahan Stretch Nyaman Dipakai Olahraga</p>
+                    <div class="harga">Rp 155.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Jaket Olahraga Wanita Zip', 155000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Jaket Olahraga Wanita Zip|155000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.GgKkKHThZy2O1T38uwraWgHaHa?w=208&h=209&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Windbreaker Lari Unisex">
+                    <h4>Windbreaker Lari Unisex</h4>
+                    <p>Tahan Angin dan Ringan | Cocok Buat Lari Maupun Hiking</p>
+                    <div class="harga">Rp 145.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Windbreaker Lari Unisex', 145000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Windbreaker Lari Unisex|145000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://th.bing.com/th/id/OIP.VrKreDMsUvIuZui3-NED7AHaGD?w=237&h=193&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Jaket Bomber Sport Gacor">
+                    <h4>Jaket Bomber Sport Gacor</h4>
+                    <p>Model Bomber Kekinian | Cocok Dipakai Olahraga atau Harian</p>
+                    <div class="harga">Rp 175.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Jaket Bomber Sport Gacor', 175000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Jaket Bomber Sport Gacor|175000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.9Ah1d64v-xo6PQp5mzTqmAHaHa?r=0&pid=ImgDet&w=184&h=184&c=7&dpr=1,3&o=7&rm=3" alt="Rompi Olahraga Reflektif">
+                    <h4>Rompi Olahraga Reflektif</h4>
+                    <p>Ada Garis Reflektif | Aman Buat Lari Malam Hari</p>
+                    <div class="harga">Rp 95.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Rompi Olahraga Reflektif', 95000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Rompi Olahraga Reflektif|95000')">Pesan</button>
+                    </div>
+                </div>
+                <div class="card-produk">
+                    <img src="https://down-id.img.susercontent.com/file/id-11134207-7ra0p-mdde4rb0d0yfb6" alt="Jaket Parasut Waterproof">
+                    <h4>Jaket Parasut Waterproof</h4>
+                    <p>Anti Air dan Angin | Cocok Buat Olahraga Outdoor Segala Cuaca</p>
+                    <div class="harga">Rp 135.000</div>
+                    <div class="card-buttons">
+                        <button class="btn-tambah" onclick="tambahKeranjang('Jaket Parasut Waterproof', 135000)">+ Keranjang</button>
+                        <button class="btn-pesan" onclick="pilihKeForm('Jaket Parasut Waterproof|135000')">Pesan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-box" id="bagianForm">
+            <h3>📝 Form Pemesanan Barang</h3>
+            <form id="formBelanja">
+                <div class="form-group">
+                    <label>Nama Lengkap Pembeli</label>
+                    <input type="text" id="namaPembeli" placeholder="Masukkan nama Anda gann..." required>
+                </div>
+                <div class="form-group">
+                    <label>Produk Terpilih</label>
+                    <select id="pilihanProduk">
+                        <option value="Samsung S26 Ultra|27500000">Samsung S26 Ultra - Rp 27.500.000</option>
+                        <option value="Iphone 17 Pro Max|37000000">Iphone 17 Pro Max - Rp 37.000.000</option>
+                        <option value="Vivo 300x Pro Max|17000000">Vivo 300x Pro Max - Rp 17.000.000</option>
+                        <option value="Xiaomi 16 Pro Gacor|13500000">Xiaomi 16 Pro Gacor - Rp 13.500.000</option>
+                        <option value="ROG Phone 10 Ultimate|21000000">ROG Phone 10 Ultimate - Rp 21.000.000</option>
+                        <option value="Kaos Oversized (Casual Street)|150000">Kaos Oversized - Rp 150.000</option>
+                        <option value="Kaos Polos Merah|75000">Kaos Polos Merah - Rp 75.000</option>
+                        <option value="Jas kemeja|235000">Jas kemeja - Rp 235.000</option>
+                        <option value="Jaket Coach Gacor Windbreaker|195000">Jaket Coach Windbreaker - Rp 195.000</option>
+                        <option value="Hoodie Black Hypebeast|260000">Hoodie Black Hypebeast - Rp 260.000</option>
+                        <option value="Sneakers Gacor Run|250000">Sneakers Gacor Run - Rp 250.000</option>
+                        <option value="Sepatu Sport Flex|300000">Sepatu Sport Flex - Rp 300.000</option>
+                        <option value="Sneakers Vintage Classic White|320000">Sneakers Vintage White - Rp 320.000</option>
+                        <option value="Suede Casual Loafers Elite|420000">Suede Casual Loafers Elite - Rp 420.000</option>
+                        <option value="Hyper-Air Running Pro|550000">Hyper-Air Running Pro - Rp 550.000</option>
+                        <option value="Ikan Hias Cupang Kontes|50000">Ikan Hias Cupang Kontes - Rp 50.000</option>
+                        <option value="Ikan Guppy Albino Sky|35000">Ikan Guppy Albino Sky - Rp 35.000</option>
+                        <option value="Ikan Channa Maru Premium|450000">Ikan Channa Maru Premium - Rp 450.000</option>
+                        <option value="Ikan Koi Kohaku Jepang|750000">Ikan Koi Kohaku Jepang - Rp 750.000</option>
+                        <option value="Ikan Discus Amazon Royal Blue|350000">Ikan Discus Amazon Royal Blue - Rp 350.000</option>
+                        <option value="Ikan Arwana Super Red Premium|4500000">Ikan Arwana Super Red - Rp 4.500.000</option>
+                        <option value="Asus ROG Strix G16 Gaming|18500000">Asus ROG Strix G16 Gaming - Rp 18.500.000</option>
+                        <option value="MacBook Air M4 13 inch|21000000">MacBook Air M4 13 inch - Rp 21.000.000</option>
+                        <option value="Lenovo ThinkPad X1 Carbon|24000000">Lenovo ThinkPad X1 Carbon - Rp 24.000.000</option>
+                        <option value="HP Pavilion Aero 13 Gacor|12500000">HP Pavilion Aero 13 Gacor - Rp 12.500.000</option>
+                        <option value="Acer Predator Helios Neo|16800000">Acer Predator Helios Neo - Rp 16.800.000</option>
+                        <option value="Dell XPS 14 Premium|27500000">Dell XPS 14 Premium - Rp 27.500.000</option>
+                        <option value="Serum Vitamin C Glow Gacor|85000">Serum Vitamin C Glow Gacor - Rp 85.000</option>
+                        <option value="Sunscreen SPF50 PA++++ Gacor|65000">Sunscreen SPF50 PA++++ Gacor - Rp 65.000</option>
+                        <option value="Moisturizer Hyaluronic Acid|95000">Moisturizer Hyaluronic Acid - Rp 95.000</option>
+                        <option value="Toner Centella Asiatica|55000">Toner Centella Asiatica - Rp 55.000</option>
+                        <option value="Face Wash Niacinamide|45000">Face Wash Niacinamide - Rp 45.000</option>
+                        <option value="Sheet Mask Korean Glow (Isi 5)|40000">Sheet Mask Korean Glow (Isi 5) - Rp 40.000</option>
+                        <option value="Tas Selempang Kulit Wanita|175000">Tas Selempang Kulit Wanita - Rp 175.000</option>
+                        <option value="Tas Ransel Kanvas Kekinian|130000">Tas Ransel Kanvas Kekinian - Rp 130.000</option>
+                        <option value="Tote Bag Canvas Custom|65000">Tote Bag Canvas Custom - Rp 65.000</option>
+                        <option value="Tas Kerja Formal Elegan|220000">Tas Kerja Formal Elegan - Rp 220.000</option>
+                        <option value="Tas Pinggang Sporty|90000">Tas Pinggang Sporty - Rp 90.000</option>
+                        <option value="Tas Laptop Waterproof|145000">Tas Laptop Waterproof - Rp 145.000</option>
+                        <option value="Blouse Wanita Korean Style|120000">Blouse Wanita Korean Style - Rp 120.000</option>
+                        <option value="Dress Casual Flowy|165000">Dress Casual Flowy - Rp 165.000</option>
+                        <option value="Crop Top Ribbed Gacor|75000">Crop Top Ribbed Gacor - Rp 75.000</option>
+                        <option value="Kemeja Wanita Oversized|110000">Kemeja Wanita Oversized - Rp 110.000</option>
+                        <option value="Tunik Muslimah Elegan|135000">Tunik Muslimah Elegan - Rp 135.000</option>
+                        <option value="Kaftan Batik Modern|190000">Kaftan Batik Modern - Rp 190.000</option>
+                        <option value="Celana Kulot Wanita|95000">Celana Kulot Wanita - Rp 95.000</option>
+                        <option value="High Waist Jeans Wanita|175000">High Waist Jeans Wanita - Rp 175.000</option>
+                        <option value="Celana Jogger Wanita|85000">Celana Jogger Wanita - Rp 85.000</option>
+                        <option value="Rok Plisket Wanita|105000">Rok Plisket Wanita - Rp 105.000</option>
+                        <option value="Celana Cargo Wanita|145000">Celana Cargo Wanita - Rp 145.000</option>
+                        <option value="Legging Olahraga Wanita|65000">Legging Olahraga Wanita - Rp 65.000</option>
+                        <option value="Paket Bunga & Coklat Romantis|150000">Paket Bunga & Coklat Romantis - Rp 150.000</option>
+                        <option value="Boneka Beruang Jumbo Gacor|175000">Boneka Beruang Jumbo Gacor - Rp 175.000</option>
+                        <option value="Buket Uang Kreatif|250000">Buket Uang Kreatif - Rp 250.000</option>
+                        <option value="Kado Custom Mug & Tumbler|95000">Kado Custom Mug & Tumbler - Rp 95.000</option>
+                        <option value="Paket Kado Anniversary Couple|320000">Paket Kado Anniversary Couple - Rp 320.000</option>
+                        <option value="Kartu Ucapan + Lilin Aromaterapi|65000">Kartu Ucapan + Lilin Aromaterapi - Rp 65.000</option>
+                        <option value="Jaket Training Pria Gacor|165000">Jaket Training Pria Gacor - Rp 165.000</option>
+                        <option value="Jaket Olahraga Wanita Zip|155000">Jaket Olahraga Wanita Zip - Rp 155.000</option>
+                        <option value="Windbreaker Lari Unisex|145000">Windbreaker Lari Unisex - Rp 145.000</option>
+                        <option value="Jaket Bomber Sport Gacor|175000">Jaket Bomber Sport Gacor - Rp 175.000</option>
+                        <option value="Rompi Olahraga Reflektif|95000">Rompi Olahraga Reflektif - Rp 95.000</option>
+                        <option value="Jaket Parasut Waterproof|135000">Jaket Parasut Waterproof - Rp 135.000</option>
+                    </select>
+                </div>
+                <button type="button" class="btn-submit" onclick="prosesBelanja()">Beli Sekarang</button>
+            </form>
+        </div>
+
+        <div id="notaBelanja" class="nota-box">
+            <div class="nota-header">🧾 NOTA BELANJA GACOR</div>
+            <div class="nota-line"></div>
+            <div class="nota-row"><span>Nama Pembeli:</span><span id="notaNama" style="font-weight: bold;">-</span></div>
+            <div class="nota-row"><span>Produk Dibeli:</span><span id="notaProduk">-</span></div>
+            <div class="nota-row"><span>Status Ongkir:</span><span style="color: green; font-weight: bold;">Gratis Ongkir (Promo Balangan) ✅</span></div>
+            <div class="nota-line"></div>
+            <div class="nota-row" style="font-size: 1.25rem; font-weight: bold;"><span>Total Bayar:</span><span id="notaTotal" style="color: #CE0F0F;">Rp 0</span></div>
+        </div>
+
+    </div>
+
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-box">
+            <div class="tab-switch">
+                <button type="button" id="tabLogin" class="tab-btn tab-active" onclick="tampilkanTabLogin()">Masuk</button>
+                <button type="button" id="tabDaftar" class="tab-btn" onclick="tampilkanTabDaftar()">Daftar</button>
+            </div>
+
+            <div id="formLoginBox">
+                <h3>🔑 Masuk Akun</h3>
+                <div class="modal-group">
+                    <label>Username</label>
+                    <input type="text" id="loginUser" placeholder="Masukkan username kamu...">
+                </div>
+                <div class="modal-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPass" placeholder="Masukkan password...">
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn-modal-close" onclick="tutupModalLogin()">Batal</button>
+                    <button type="button" class="btn-modal-submit" onclick="prosesLoginForm()">Masuk Sekarang</button>
+                </div>
+            </div>
+
+            <div id="formDaftarBox" style="display:none;">
+                <h3>📝 Daftar Akun Baru</h3>
+                <div class="modal-group">
+                    <label>Username</label>
+                    <input type="text" id="daftarUser" placeholder="Bikin username...">
+                </div>
+                <div class="modal-group">
+                    <label>Password</label>
+                    <input type="password" id="daftarPass" placeholder="Bikin password...">
+                </div>
+                <div class="modal-group">
+                    <label>Link Foto Profil (Opsional)</label>
+                    <input type="text" id="daftarAvatar" placeholder="URL foto bebas...">
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn-modal-close" onclick="tutupModalLogin()">Batal</button>
+                    <button type="button" class="btn-modal-submit" onclick="prosesDaftarForm()">Daftar Sekarang</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright &copy; 2026 Toko Online Gacor.</footer>
+
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        window.onload = function() {
+            cekSessionLogin();
+            updateBadgeKeranjang();
+        };
+
+        function pilihKeForm(valueProduk) {
+            document.getElementById('pilihanProduk').value = valueProduk;
+            document.getElementById('bagianForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function prosesBelanja() {
+            var nama = document.getElementById('namaPembeli').value;
+            var produkRaw = document.getElementById('pilihanProduk').value;
+
+            if (nama.trim() === "") { alert("Tolong masukkan nama pembeli dulu gann!"); return; }
+
+            var detail = produkRaw.split('|');
+            document.getElementById('notaNama').innerText = nama;
+            document.getElementById('notaProduk').innerText = detail[0];
+            document.getElementById('notaTotal').innerText = "Rp " + parseInt(detail[1]).toLocaleString('id-ID');
+
+            document.getElementById('notaBelanja').style.display = 'block';
+            document.getElementById('notaBelanja').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
